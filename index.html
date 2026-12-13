@@ -7,6 +7,7 @@
   <link rel="icon" href="data:,">
   <title>AMAR CRAFT | Handmade Luxury Home Decor</title>
   <meta name="description" content="AMAR CRAFT handmade luxury home decor. Explore unique stone-effect trays and decor.">
+  <link rel="stylesheet" href="welcome.css">
   <style>
     :root { --blue:#155eef; --ink:#172033; --muted:#667085; --line:#dbe6f5; }
     * { box-sizing:border-box; }
@@ -158,6 +159,16 @@
     </section>
   </main>
   <footer><div class="wrap foot"><span>© AMAR CRAFT. Handmade luxury home decor.</span><span>Mobile-first storefront concept.</span></div></footer>
+  <div class="welcome-screen" id="welcome-screen" hidden>
+    <div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+      <div class="welcome-orbit" aria-hidden="true"><div class="welcome-mark">AC</div></div>
+      <p class="welcome-eyebrow">AMAR CRAFT</p>
+      <h2 class="welcome-title" id="welcome-title">Welcome</h2>
+      <p class="welcome-copy">Handmade details for a more beautiful home.</p>
+      <button class="welcome-dismiss" type="button">Explore the collection</button>
+    </div>
+  </div>
+  <script src="welcome.js"></script>
   <div class="modal" id="modal" onclick="if(event.target===this)hideModal()">
     <div class="modalbox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button class="close" onclick="hideModal()" aria-label="Close dialog">×</button>
