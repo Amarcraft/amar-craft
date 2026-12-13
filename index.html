@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>AMAR CRAFT | Handmade Luxury Home Decor</title>
+  <meta name="description" content="AMAR CRAFT handmade luxury home decor. Explore unique stone-effect trays and decor.">
+  <style>
+    :root { --blue:#155eef; --ink:#172033; --muted:#667085; --line:#dbe6f5; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:#fff; color:var(--ink); font-family:Arial,Helvetica,sans-serif; line-height:1.55; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1100px,92%); margin:auto; }
+    header { position:sticky; top:0; z-index:5; background:#fffffff2; backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
+    .nav { height:70px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .brand { font:bold 23px Georgia,serif; letter-spacing:2px; color:var(--blue); }
+    .brand small { display:block; font:9px Arial; letter-spacing:2px; color:var(--muted); margin-top:2px; }
+    .navright,.navlinks { display:flex; align-items:center; gap:20px; }
+    .navlinks { font-size:13px; color:#344054; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:9px; background:var(--blue); color:#fff; padding:12px 19px; font-size:13px; font-weight:bold; cursor:pointer; box-shadow:0 5px 14px #155eef30; transition:.2s; }
+    .btn:hover { transform:translateY(-3px); background:#084dcc; box-shadow:0 9px 22px #155eef45; }
+    .btn.secondary { background:#fff; color:var(--blue); border:1px solid #b7cdfa; box-shadow:none; }
+    .btn.small { padding:9px 13px; }
+    .pulse { animation:pulse 2.2s infinite; }
+    @keyframes pulse { 50% { box-shadow:0 5px 24px #155eef70; } }
+    .hero { padding:62px 0 56px; background:linear-gradient(120deg,#fff 35%,#edf5ff 100%); overflow:hidden; }
+    .hero-grid { display:grid; grid-template-columns:1.05fr .95fr; align-items:center; gap:32px; }
+    .eyebrow { color:var(--blue); letter-spacing:2.5px; text-transform:uppercase; font-size:11px; font-weight:bold; }
+    h1 { font:clamp(42px,7vw,72px)/1.04 Georgia,serif; margin:17px 0; color:#15233c; }
+    h1 span { color:var(--blue); font-style:italic; }
+    .hero p { max-width:480px; color:#526078; font-size:16px; }
+    .art { min-height:330px; display:grid; place-items:center; position:relative; }
+    .tray { width:min(340px,82vw); aspect-ratio:1.25; border-radius:45% 45% 38% 38%; transform:rotate(-9deg); background:linear-gradient(135deg,#f8fafc,#9eacc0 30%,#fff 52%,#8799b3 74%,#e5edf7); box-shadow:0 28px 55px #24436b35,inset 0 0 0 13px #b8c9e0,inset 0 0 0 17px #fff; position:relative; animation:float 5s ease-in-out infinite; }
+    .tray:before { content:""; position:absolute; inset:28px; border:1px solid #8fb2e9; border-radius:45% 45% 38% 38%; background:radial-gradient(ellipse at 30% 25%,#fff 0 2%,transparent 25%),linear-gradient(125deg,#f7faff,#b9c9dc 48%,#edf4fc); box-shadow:inset 0 8px 20px #45617d22; }
+    .tray:after { content:"AMAR CRAFT"; position:absolute; bottom:44px; left:0; right:0; text-align:center; color:#315b99; font:11px Georgia; letter-spacing:3px; }
+    @keyframes float { 50% { transform:translateY(-12px) rotate(-6deg); } }
+    .art-note { position:absolute; right:0; bottom:5px; border:1px solid #a9c6f6; padding:9px 13px; color:var(--blue); font:12px Georgia; letter-spacing:1px; background:#ffffffdc; border-radius:6px; }
+    section { padding:62px 0; }
+    .section-head { text-align:center; margin:0 auto 32px; max-width:620px; }
+    .section-head h2,.about h2,.contactbox h2 { font:36px Georgia,serif; margin:8px 0; color:#172b4d; }
+    .section-head p,.about p,.contactbox p { color:var(--muted); font-size:14px; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 8px 24px #23436d0c; transition:.25s; }
+    .card:hover { transform:translateY(-5px); box-shadow:0 14px 30px #23436d18; }
+    .product-art { height:210px; display:grid; place-items:center; background:linear-gradient(140deg,#f7faff,#e6f0ff 55%,#f9fbff); overflow:hidden; }
+    .mini-tray { width:65%; aspect-ratio:1.35; border-radius:40%; background:linear-gradient(130deg,#fff,#aabbd1,#edf4fc); border:8px solid #b9cdeb; box-shadow:0 16px 24px #34557a35; transform:rotate(-8deg); }
+    .vase { width:88px; height:135px; border-radius:42% 42% 28% 28%; background:linear-gradient(90deg,#9cabc0,#f5f8fc,#a7b8cf); box-shadow:inset -12px 0 18px #61738d; }
+    .candle { width:100px; height:110px; border-radius:12px 12px 24px 24px; background:linear-gradient(90deg,#a9bad1,#f9fbff,#8da5c5); position:relative; box-shadow:0 12px 22px #34557a25; }
+    .candle:before { content:""; position:absolute; top:-22px; left:48px; width:3px; height:24px; background:#6a7890; }
+    .cardbody { padding:18px; }
+    .card h3 { font:21px Georgia,serif; margin:0 0 6px; color:#172b4d; }
+    .card p { color:var(--muted); font-size:13px; min-height:40px; }
+    .price { color:var(--blue); font-weight:bold; font-size:15px; }
+    .buyrow { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:14px; }
+    .about { background:#f4f8ff; border-block:1px solid var(--line); }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; }
+    .feature { display:flex; gap:12px; margin:15px 0; color:#344054; font-size:14px; }
+    .dot { color:var(--blue); }
+    .contactbox { max-width:680px; margin:auto; text-align:center; border:1px solid #c8daf7; padding:34px 22px; background:linear-gradient(145deg,#fff,#f1f6ff); border-radius:16px; }
+    footer { border-top:1px solid var(--line); padding:24px 0; color:#7b8798; font-size:12px; }
+    .foot { display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    .notice { font-size:11px; color:#7b8798; margin-top:16px; }
+    .modal { display:none; position:fixed; inset:0; background:#10213c88; z-index:20; align-items:center; justify-content:center; padding:18px; }
+    .modal.show { display:flex; }
+    .modalbox { width:min(420px,100%); background:#fff; border-radius:16px; padding:26px; box-shadow:0 25px 70px #081a3380; }
+    .modalbox h3 { font:27px Georgia,serif; margin:0 0 8px; color:#17315b; }
+    .modalbox p { color:var(--muted); font-size:14px; }
+    .close { float:right; border:0; background:#edf4ff; color:#2459a8; border-radius:50%; width:32px; height:32px; cursor:pointer; }
+    @media(max-width:720px) {
+      .navlinks { gap:12px; font-size:11px; } .navright { gap:10px; }
+      .hero { padding:42px 0; } .hero-grid,.about-grid { grid-template-columns:1fr; }
+      .art { min-height:270px; order:-1; } .cards { grid-template-columns:1fr 1fr; }
+      .product-art { height:160px; } section { padding:48px 0; }
+    }
+    @media(max-width:440px) {
+      .navlinks a:nth-child(2){display:none} .cards{grid-template-columns:1fr}
+      .product-art{height:190px} .brand{font-size:19px} .hero p{font-size:14px} .navlinks{gap:9px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">AMAR CRAFT<small>HANDMADE LUXURY DECOR</small></a>
+      <div class="navright">
+        <nav class="navlinks"><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#contact">Contact</a></nav>
+        <button class="btn secondary small" onclick="showModal()">Enquire</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Crafted to make a statement</div>
+          <h1>Everyday spaces.<br><span>Extraordinary</span> details.</h1>
+          <p>Discover distinctive, handmade home decor with a modern stone-inspired finish. Thoughtful pieces, crafted in small batches by AMAR CRAFT.</p>
+          <a class="btn pulse" href="#shop">EXPLORE COLLECTION</a>
+        </div>
+        <div class="art"><div class="tray"></div><div class="art-note">UNIQUE HANDMADE DETAILS</div></div>
+      </div>
+    </section>
+    <section id="shop">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">The collection</div><h2>Made to stand out</h2><p>Handcrafted accents for shelves, coffee tables and thoughtful gifting.</p></div>
+        <div class="cards">
+          <article class="card">
+            <div class="product-art"><div class="mini-tray"></div></div>
+            <div class="cardbody"><h3>Luxury Stone Tray</h3><p>A sculptural catch-all tray for keys, jewellery and tabletop styling.</p><div class="buyrow"><span class="price">₹299–₹499</span><button class="btn small" onclick="showModal('Luxury Stone Tray')">Enquire</button></div></div>
+          </article>
+          <article class="card">
+            <div class="product-art"><div class="vase"></div></div>
+            <div class="cardbody"><h3>Stone-Effect Vase</h3><p>A minimal decorative accent for desks, consoles and shelves.</p><div class="buyrow"><span class="price">₹399–₹699</span><button class="btn small" onclick="showModal('Stone-Effect Vase')">Enquire</button></div></div>
+          </article>
+          <article class="card">
+            <div class="product-art"><div class="candle"></div></div>
+            <div class="cardbody"><h3>Designer Candle Holder</h3><p>A warm accent piece for a calm, contemporary home.</p><div class="buyrow"><span class="price">₹199–₹349</span><button class="btn small" onclick="showModal('Designer Candle Holder')">Enquire</button></div></div>
+          </article>
+        </div>
+        <p class="notice">Illustrative product mockups only. Replace with real product photos and confirm final prices before taking orders.</p>
+      </div>
+    </section>
+    <section class="about" id="story">
+      <div class="wrap about-grid">
+        <div><div class="eyebrow">The AMAR CRAFT idea</div><h2>Handmade. Thoughtful. Distinctive.</h2><p>AMAR CRAFT is a home decor label focused on unique, stone-inspired pieces made with care. Each design aims to bring character and quiet luxury into everyday spaces.</p></div>
+        <div>
+          <div class="feature"><span class="dot">✦</span><span>Small-batch handmade creations</span></div>
+          <div class="feature"><span class="dot">✦</span><span>Clean white and blue brand aesthetic</span></div>
+          <div class="feature"><span class="dot">✦</span><span>Careful protective packaging for shipping</span></div>
+          <div class="feature"><span class="dot">✦</span><span>Custom designs as the collection grows</span></div>
+        </div>
+      </div>
+    </section>
+    <section id="contact">
+      <div class="wrap">
+        <div class="contactbox">
+          <div class="eyebrow">Let's connect</div><h2>Bring home something different.</h2>
+          <p>Want to ask about a product or custom design? Contact AMAR CRAFT for availability, colours and delivery details.</p>
+          <p><strong>Email:</strong> ADD-YOUR-EMAIL<br><strong>WhatsApp:</strong> ADD-YOUR-BUSINESS-NUMBER</p>
+          <p class="notice">Add a parent/guardian-managed business contact, actual product photos, final prices, delivery terms and return policy before launch.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><span>© AMAR CRAFT. Handmade luxury home decor.</span><span>Mobile-first storefront concept.</span></div></footer>
+  <div class="modal" id="modal" onclick="if(event.target===this)hideModal()">
+    <div class="modalbox">
+      <button class="close" onclick="hideModal()" aria-label="Close">×</button>
+      <div class="eyebrow">AMAR CRAFT</div><h3 id="modalTitle">Product enquiry</h3>
+      <p id="modalMessage">Online checkout is not connected yet. Add your real email and WhatsApp details to accept enquiries.</p>
+    </div>
+  </div>
+  <script>
+    function showModal(product) {
+      document.getElementById('modalTitle').textContent = product ? 'Enquire about ' + product : 'Product enquiry';
+      document.getElementById('modal').classList.add('show');
+    }
+    function hideModal() { document.getElementById('modal').classList.remove('show'); }
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') hideModal(); });
+  </script>
+</body>
+</html>
