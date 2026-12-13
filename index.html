@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:,">
   <title>AMAR CRAFT | Handmade Luxury Home Decor</title>
   <meta name="description" content="AMAR CRAFT handmade luxury home decor. Explore unique stone-effect trays and decor.">
   <style>
@@ -23,6 +24,13 @@
     .btn:hover { transform:translateY(-3px); background:#084dcc; box-shadow:0 9px 22px #155eef45; }
     .btn.secondary { background:#fff; color:var(--blue); border:1px solid #b7cdfa; box-shadow:none; }
     .btn.small { padding:9px 13px; }
+    .login-form { display:grid; gap:12px; margin-top:16px; }
+    .login-form label { display:grid; gap:5px; color:#344054; font-size:13px; font-weight:bold; }
+    .login-form input { width:100%; border:1px solid #b7c8df; border-radius:8px; padding:11px 12px; font:14px Arial; }
+    .login-form input:focus { outline:2px solid #b7cdfa; border-color:#155eef; }
+    .btn:focus-visible,.close:focus-visible { outline:3px solid #93b4f7; outline-offset:3px; }
+    .actionrow { display:flex; gap:8px; }
+    .actionrow .btn { flex:1; }
     .pulse { animation:pulse 2.2s infinite; }
     @keyframes pulse { 50% { box-shadow:0 5px 24px #155eef70; } }
     .hero { padding:62px 0 56px; background:linear-gradient(120deg,#fff 35%,#edf5ff 100%); overflow:hidden; }
@@ -53,7 +61,7 @@
     .card h3 { font:21px Georgia,serif; margin:0 0 6px; color:#172b4d; }
     .card p { color:var(--muted); font-size:13px; min-height:40px; }
     .price { color:var(--blue); font-weight:bold; font-size:15px; }
-    .buyrow { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:14px; }
+    .buyrow { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-top:14px; }
     .about { background:#f4f8ff; border-block:1px solid var(--line); }
     .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center; }
     .feature { display:flex; gap:12px; margin:15px 0; color:#344054; font-size:14px; }
@@ -76,7 +84,8 @@
     }
     @media(max-width:440px) {
       .navlinks a:nth-child(2){display:none} .cards{grid-template-columns:1fr}
-      .product-art{height:190px} .brand{font-size:19px} .hero p{font-size:14px} .navlinks{gap:9px}
+      .product-art{height:190px} .brand{font-size:19px} .hero p{font-size:14px} .navlinks{display:none}
+      .navright{margin-left:auto} .actionrow{width:100%}
     }
   </style>
 </head>
@@ -87,6 +96,7 @@
       <div class="navright">
         <nav class="navlinks"><a href="#shop">Shop</a><a href="#story">Our Story</a><a href="#contact">Contact</a></nav>
         <button class="btn secondary small" onclick="showModal()">Enquire</button>
+        <button class="btn small" onclick="showLoginModal()">Login</button>
       </div>
     </div>
   </header>
@@ -108,15 +118,15 @@
         <div class="cards">
           <article class="card">
             <div class="product-art"><div class="mini-tray"></div></div>
-            <div class="cardbody"><h3>Luxury Stone Tray</h3><p>A sculptural catch-all tray for keys, jewellery and tabletop styling.</p><div class="buyrow"><span class="price">₹299–₹499</span><button class="btn small" onclick="showModal('Luxury Stone Tray')">Enquire</button></div></div>
+            <div class="cardbody"><h3>Luxury Stone Tray</h3><p>A sculptural catch-all tray for keys, jewellery and tabletop styling.</p><div class="buyrow"><span class="price">₹299–₹499</span><div class="actionrow"><button class="btn secondary small" onclick="showModal('Luxury Stone Tray')">Enquire</button><button class="btn small" onclick="showBuyModal('Luxury Stone Tray')">Buy</button></div></div></div>
           </article>
           <article class="card">
             <div class="product-art"><div class="vase"></div></div>
-            <div class="cardbody"><h3>Stone-Effect Vase</h3><p>A minimal decorative accent for desks, consoles and shelves.</p><div class="buyrow"><span class="price">₹399–₹699</span><button class="btn small" onclick="showModal('Stone-Effect Vase')">Enquire</button></div></div>
+            <div class="cardbody"><h3>Stone-Effect Vase</h3><p>A minimal decorative accent for desks, consoles and shelves.</p><div class="buyrow"><span class="price">₹399–₹699</span><div class="actionrow"><button class="btn secondary small" onclick="showModal('Stone-Effect Vase')">Enquire</button><button class="btn small" onclick="showBuyModal('Stone-Effect Vase')">Buy</button></div></div></div>
           </article>
           <article class="card">
             <div class="product-art"><div class="candle"></div></div>
-            <div class="cardbody"><h3>Designer Candle Holder</h3><p>A warm accent piece for a calm, contemporary home.</p><div class="buyrow"><span class="price">₹199–₹349</span><button class="btn small" onclick="showModal('Designer Candle Holder')">Enquire</button></div></div>
+            <div class="cardbody"><h3>Designer Candle Holder</h3><p>A warm accent piece for a calm, contemporary home.</p><div class="buyrow"><span class="price">₹199–₹349</span><div class="actionrow"><button class="btn secondary small" onclick="showModal('Designer Candle Holder')">Enquire</button><button class="btn small" onclick="showBuyModal('Designer Candle Holder')">Buy</button></div></div></div>
           </article>
         </div>
         <p class="notice">Illustrative product mockups only. Replace with real product photos and confirm final prices before taking orders.</p>
@@ -146,19 +156,49 @@
   </main>
   <footer><div class="wrap foot"><span>© AMAR CRAFT. Handmade luxury home decor.</span><span>Mobile-first storefront concept.</span></div></footer>
   <div class="modal" id="modal" onclick="if(event.target===this)hideModal()">
-    <div class="modalbox">
-      <button class="close" onclick="hideModal()" aria-label="Close">×</button>
+    <div class="modalbox" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close" onclick="hideModal()" aria-label="Close dialog">×</button>
       <div class="eyebrow">AMAR CRAFT</div><h3 id="modalTitle">Product enquiry</h3>
       <p id="modalMessage">Online checkout is not connected yet. Add your real email and WhatsApp details to accept enquiries.</p>
+    </div>
+  </div>
+  <div class="modal" id="loginModal" onclick="if(event.target===this)hideLoginModal()">
+    <div class="modalbox" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <button class="close" onclick="hideLoginModal()" aria-label="Close login">×</button>
+      <div class="eyebrow">AMAR CRAFT</div>
+      <h3 id="loginTitle">Customer Login</h3>
+      <form class="login-form" onsubmit="handleLogin(event)">
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+        <button class="btn" type="submit">Login</button>
+      </form>
+      <p class="notice">Account login requires backend authentication before launch.</p>
     </div>
   </div>
   <script>
     function showModal(product) {
       document.getElementById('modalTitle').textContent = product ? 'Enquire about ' + product : 'Product enquiry';
+      document.getElementById('modalMessage').textContent = 'Online checkout is not connected yet. Add your real email and WhatsApp details to accept enquiries.';
+      document.getElementById('modal').classList.add('show');
+    }
+    function showBuyModal(product) {
+      document.getElementById('modalTitle').textContent = 'Buy ' + product;
+      document.getElementById('modalMessage').textContent = 'Secure checkout is not connected yet. Connect a payment provider before taking orders.';
       document.getElementById('modal').classList.add('show');
     }
     function hideModal() { document.getElementById('modal').classList.remove('show'); }
-    document.addEventListener('keydown', event => { if (event.key === 'Escape') hideModal(); });
+    function showLoginModal() { document.getElementById('loginModal').classList.add('show'); }
+    function hideLoginModal() { document.getElementById('loginModal').classList.remove('show'); }
+    function handleLogin(event) {
+      event.preventDefault();
+      alert('Login is not connected yet. Authentication and account storage are required.');
+    }
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') {
+        hideModal();
+        hideLoginModal();
+      }
+    });
   </script>
 </body>
 </html>
