@@ -2,7 +2,7 @@
   const welcome = document.getElementById('welcome-screen');
   if (!welcome) return;
 
-  const storageKey = 'amar-craft-welcome-seen';
+  const storageKey = 'amar-craft-welcome-seen-v2';
   let alreadySeen = false;
   try {
     alreadySeen = sessionStorage.getItem(storageKey) === 'yes';
@@ -32,6 +32,6 @@
   dismissButton.addEventListener('click', dismiss);
   dismissButton.focus();
   document.addEventListener('keydown', handleKeydown);
-  const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 900 : 3200;
+  const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 900 : 4500;
   window.setTimeout(dismiss, delay);
 })();
